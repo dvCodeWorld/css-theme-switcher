@@ -1,0 +1,212 @@
+/* CSS Custom Properties & Theme System */
+:root {
+  color-scheme: light dark;
+  
+  /* Static colors */
+  --static-bg-white: #fff;
+  --static-bg-black: #000;
+  --static-text-white: #fff;
+  --static-text-black: #000;
+  
+  /* Default theme colors */
+  --primary-color: #333;
+  --accent-color: #666;
+  --warning-color: #f57c00;
+  
+  /* Default light theme */
+  --bg-color: #fff;
+  --surface-color: #f5f5f5;
+  --text-color: #333;
+  --text-muted: #666;
+  
+  /* Dynamic shadow colors for light theme */
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --shadow-color-hover: rgba(0, 0, 0, 0.15);
+  --focus-shadow: rgba(0, 0, 0, 0.1);
+  
+  /* Default color variables */
+  --primary: var(--primary-color);
+  --primary-hover: #555;
+  --accent: var(--accent-color);
+  --accent-hover: #888;
+  --warning: var(--warning-color);
+  --warning-hover: #e65100;
+  
+  /* Legacy button colors */
+  --button-bg: var(--primary);
+  --button-hover: var(--primary-hover);
+}
+
+/* Professional theme system - Primary, Accent, Warning colors */
+[class*="theme-"] {
+  /* OKLCH Value Variables - Reusable lightness and chroma values */
+  --light-bg-lightness: 0.98;
+  --light-bg-chroma: 0.01;
+  --surface-lightness: 0.95;
+  --surface-chroma: 0.02;
+  --text-muted-lightness: 0.6;
+  --text-muted-chroma: 0.1;
+  --hover-lightness: 0.8;
+  --hover-chroma: 0.12;
+  --accent-hover-lightness: 0.7;
+  --accent-hover-chroma: 0.15;
+  
+  /* Dark mode OKLCH values */
+  --dark-surface-lightness: 0.15;
+  --dark-surface-chroma: 0.02;
+  --dark-text-lightness: 0.85;
+  --dark-text-chroma: 0.1;
+  --dark-text-muted-lightness: 0.65;
+  --dark-text-muted-chroma: 0.08;
+  --dark-button-lightness: 0.7;
+  --dark-button-chroma: 0.12;
+  --dark-hover-lightness: 0.8;
+  --dark-hover-chroma: 0.15;
+  
+  /* Light mode colors using variables */
+  --bg-color: oklch(from var(--primary-color) var(--light-bg-lightness) var(--light-bg-chroma) h);
+  --surface-color: oklch(from var(--primary-color) var(--surface-lightness) var(--surface-chroma) h);
+  --text-color: var(--primary-color);
+  --text-muted: oklch(from var(--primary-color) var(--text-muted-lightness) var(--text-muted-chroma) h);
+  
+  /* Dynamic shadow colors for light themed elements */
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --shadow-color-hover: rgba(0, 0, 0, 0.15);
+  --focus-shadow: rgba(0, 0, 0, 0.1);
+  
+  /* Primary colors */
+  --primary: var(--primary-color);
+  --primary-hover: oklch(from var(--primary-color) var(--hover-lightness) var(--hover-chroma) h);
+  
+  /* Accent colors */
+  --accent: var(--accent-color);
+  --accent-hover: oklch(from var(--accent-color) var(--accent-hover-lightness) var(--accent-hover-chroma) h);
+  
+  /* Warning colors */
+  --warning: var(--warning-color);
+  --warning-hover: oklch(from var(--warning-color) var(--accent-hover-lightness) var(--accent-hover-chroma) h);
+  
+  /* Legacy button colors for compatibility */
+  --button-bg: var(--primary);
+  --button-hover: var(--primary-hover);
+}
+
+/* Manual color scheme classes */
+.color-scheme-dark {
+  color-scheme: dark;
+}
+
+/* Dark mode overrides - system preference */
+@media (prefers-color-scheme: dark) {
+  :root:not(.color-scheme-light) {
+    --bg-color: #121212;
+    --surface-color: #1e1e1e;
+    --text-color: #fff;
+    --text-muted: #aaa;
+    --button-bg: #333;
+    --button-hover: #555;
+    
+    /* Dark theme shadow colors */
+    --shadow-color: rgba(255, 255, 255, 0.1);
+    --shadow-color-hover: rgba(255, 255, 255, 0.15);
+    --focus-shadow: rgba(255, 255, 255, 0.1);
+  }
+  
+  /* Dark mode for all themed elements using variables */
+  :root:not(.color-scheme-light) [class*="theme-"] {
+    --bg-color: #121212;
+    --surface-color: oklch(from var(--primary-color) var(--dark-surface-lightness) var(--dark-surface-chroma) h);
+    --text-color: oklch(from var(--primary-color) var(--dark-text-lightness) var(--dark-text-chroma) h);
+    --text-muted: oklch(from var(--primary-color) var(--dark-text-muted-lightness) var(--dark-text-muted-chroma) h);
+    
+    /* Dark theme shadow colors for themed elements */
+    --shadow-color: rgba(255, 255, 255, 0.08);
+    --shadow-color-hover: rgba(255, 255, 255, 0.12);
+    --focus-shadow: rgba(255, 255, 255, 0.1);
+    
+    /* Adjust button colors for dark mode using variables */
+    --primary: oklch(from var(--primary-color) var(--dark-button-lightness) var(--dark-button-chroma) h);
+    --primary-hover: oklch(from var(--primary-color) var(--dark-hover-lightness) var(--dark-hover-chroma) h);
+    --accent: oklch(from var(--accent-color) var(--dark-button-lightness) var(--dark-button-chroma) h);
+    --accent-hover: oklch(from var(--accent-color) var(--dark-hover-lightness) var(--dark-hover-chroma) h);
+    --warning: oklch(from var(--warning-color) var(--dark-button-lightness) var(--dark-button-chroma) h);
+    --warning-hover: oklch(from var(--warning-color) var(--dark-hover-lightness) var(--dark-hover-chroma) h);
+  }
+}
+
+/* Manual dark mode override */
+.color-scheme-dark {
+  --bg-color: #121212;
+  --surface-color: #1e1e1e;
+  --text-color: #fff;
+  --text-muted: #aaa;
+  --button-bg: #333;
+  --button-hover: #555;
+  
+  /* Dark theme shadow colors */
+  --shadow-color: rgba(255, 255, 255, 0.1);
+  --shadow-color-hover: rgba(255, 255, 255, 0.15);
+  --focus-shadow: rgba(255, 255, 255, 0.1);
+}
+
+/* Manual dark mode for themed elements */
+.color-scheme-dark [class*="theme-"] {
+  --bg-color: #121212;
+  --surface-color: oklch(from var(--primary-color) var(--dark-surface-lightness) var(--dark-surface-chroma) h);
+  --text-color: oklch(from var(--primary-color) var(--dark-text-lightness) var(--dark-text-chroma) h);
+  --text-muted: oklch(from var(--primary-color) var(--dark-text-muted-lightness) var(--dark-text-muted-chroma) h);
+  
+  /* Dark theme shadow colors for themed elements */
+  --shadow-color: rgba(255, 255, 255, 0.08);
+  --shadow-color-hover: rgba(255, 255, 255, 0.12);
+  --focus-shadow: rgba(255, 255, 255, 0.1);
+  
+  /* Adjust button colors for dark mode using variables */
+  --primary: oklch(from var(--primary-color) var(--dark-button-lightness) var(--dark-button-chroma) h);
+  --primary-hover: oklch(from var(--primary-color) var(--dark-hover-lightness) var(--dark-hover-chroma) h);
+  --accent: oklch(from var(--accent-color) var(--dark-button-lightness) var(--dark-button-chroma) h);
+  --accent-hover: oklch(from var(--accent-color) var(--dark-hover-lightness) var(--dark-hover-chroma) h);
+  --warning: oklch(from var(--warning-color) var(--dark-button-lightness) var(--dark-button-chroma) h);
+  --warning-hover: oklch(from var(--warning-color) var(--dark-hover-lightness) var(--dark-hover-chroma) h);
+}
+
+/* Manual light mode override (forces light mode even if system prefers dark) */
+.color-scheme-light {
+  color-scheme: light;
+  --bg-color: #fff;
+  --surface-color: #f5f5f5;
+  --text-color: #333;
+  --text-muted: #666;
+  --button-bg: #333;
+  --button-hover: #555;
+  
+  /* Light theme shadow colors */
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --shadow-color-hover: rgba(0, 0, 0, 0.15);
+  --focus-shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* Theme definitions with primary, accent, and warning */
+.theme-blue {
+  --primary-color: #1976d2;
+  --accent-color: #ff4081;
+  --warning-color: #ff9800;
+}
+
+.theme-green {
+  --primary-color: #388e3c;
+  --accent-color: #e91e63;
+  --warning-color: #ff5722;
+}
+
+.theme-red {
+  --primary-color: #d32f2f;
+  --accent-color: #00bcd4;
+  --warning-color: #ffc107;
+}
+
+.theme-yellow {
+  --primary-color: #f57c00;
+  --accent-color: #9c27b0;
+  --warning-color: #f44336;
+}
